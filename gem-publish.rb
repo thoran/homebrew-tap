@@ -1,10 +1,10 @@
 class GemPublish < Formula
   desc "A simple Ruby script to build, push, and clean up gems in one step."
   homepage 'https://github.com/thoran/gem-publish'
-  version '0.7.0'
+  version '0.8.0'
   license 'MIT'
 
-  url 'https://github.com/thoran/gem-publish.git', tag: 'v0.7.0', revision: 'a80464e4cb4c5d078e29398ded301918c2f952b0'
+  url 'https://github.com/thoran/gem-publish.git', tag: 'v0.8.0', revision: '2fa2b41fa9ece85b844020a81d0fadd00dfec508'
 
   depends_on 'ruby'
 
