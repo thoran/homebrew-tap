@@ -1,10 +1,10 @@
 class Weblink < Formula
   desc "A CLI program for generating and converting weblink or web shortcut files."
-  version '0.12.2'
+  version '0.12.3'
   license 'MIT'
 
   homepage 'https://github.com/thoran/weblink'
-  url 'https://github.com/thoran/weblink.git', tag: 'v0.12.2', revision: '9ef5bd9659da825e0773178aa3ccf22dba7f3da6'
+  url 'https://github.com/thoran/weblink.git', tag: 'v0.12.3', revision: '06e881c68341f8039577393832ce5922ed64c019'
 
   depends_on 'ruby'
 
