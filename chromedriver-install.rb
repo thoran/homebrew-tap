@@ -23,8 +23,8 @@ class ChromedriverInstall < Formula
   end
 
   resource 'nokogiri' do
-    url 'https://rubygems.org/downloads/nokogiri-1.13.9.gem'
-    sha256 '96f37c1baf0234d3ae54c2c89aef7220d4a8a1b03d2675ff7723565b0a095531'
+    url 'https://rubygems.org/downloads/nokogiri-1.19.7.gem'
+    sha256 'abe94507c54cb18f872777b16bdca4aad32b1abdc4c52fe843f1c80fbdf992b8'
   end
 
   resource 'racc' do
