@@ -7,13 +7,15 @@ class Moby < Formula
   url 'https://github.com/thoran/moby.git'
 
   depends_on 'ruby'
+  depends_on 'xz' => :build
 
-  # The three gems moby requires, switches.rb, mechanize and selenium-webdriver,
-  # and the twenty-one they bring with them, each named so that nothing is
+  # The three gems moby requires, switches.rb, mechanize, and selenium-webdriver,
+  # and the twenty-two they bring with them, each named so that nothing is
   # fetched during the build.  mechanize is 2.14.1 rather than 2.9.1, which
   # requires mutex_m without declaring it and so does not load in Ruby 4.0.
-  # nokogiri is precompiled per platform, so the gem is the one for the
-  # machine's architecture.
+  # nokogiri is built from source rather than precompiled, a precompiled gem
+  # refusing any Ruby newer than those it was built for, and mini_portile2 is
+  # there to build its extension.
 
   resource 'addressable' do
     url 'https://rubygems.org/downloads/addressable-2.9.0.gem'
@@ -60,6 +62,11 @@ class Moby < Formula
     sha256 '370f152f2a47e54e58829766492ea2cbe130a45358374b8788a6a8ad4e961c96'
   end
 
+  resource 'mini_portile2' do
+    url 'https://rubygems.org/downloads/mini_portile2-2.8.9.gem'
+    sha256 '0cd7c7f824e010c072e33f68bc02d85a00aeb6fce05bb4819c03dfd3c140c289'
+  end
+
   resource 'net-http-digest_auth' do
     url 'https://rubygems.org/downloads/net-http-digest_auth-1.4.1.gem'
     sha256 '4b8ad50ed8d180a58db5d6c49449b987dd0466fe01e24037945bc007562a08db'
@@ -76,15 +83,8 @@ class Moby < Formula
   end
 
   resource 'nokogiri' do
-    on_arm do
-      url 'https://rubygems.org/downloads/nokogiri-1.19.4-arm64-darwin.gem'
-      sha256 'a46db9853286e6597b36ebc6953817d15acf3a299583eb3f89fdc6f91dd63527'
-    end
-
-    on_intel do
-      url 'https://rubygems.org/downloads/nokogiri-1.19.4-x86_64-darwin.gem'
-      sha256 '7fd17057d3e1f00e9954a74b3cd76595d3d4a5ef233b7ed9599047c204f70551'
-    end
+    url 'https://rubygems.org/downloads/nokogiri-1.19.7.gem'
+    sha256 'abe94507c54cb18f872777b16bdca4aad32b1abdc4c52fe843f1c80fbdf992b8'
   end
 
   resource 'ostruct' do
@@ -162,7 +162,7 @@ class Moby < Formula
     libexec.install 'bin', 'lib'
 
     # GEM_HOME and GEM_PATH reach the vendored gems, and RUBYLIB the vendored lib.
-    # PATH names the ruby the gems were built against: nkf, nokogiri and racc
+    # PATH names the ruby the gems were built against: nkf, nokogiri, and racc
     # each carry a compiled extension, which is built for one ruby and will not
     # load in another.
 
