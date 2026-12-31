@@ -1,10 +1,10 @@
 class Mercurial < Formula
   desc "Wireguard server switcher."
   homepage 'https://github.com/thoran/mercurial'
-  version '0.14.0'
+  version '0.14.1'
   license 'MIT'
 
-  url 'https://github.com/thoran/mercurial.git'
+  url 'https://github.com/thoran/mercurial.git', tag: 'v0.14.1', revision: '8c6e7b97ad30bb73ed2768aae2437da0d0ac778a'
 
   depends_on 'ruby'
 
