@@ -1,10 +1,10 @@
 class GitBoot < Formula
   desc "Create local and remote git repos with a single command."
   homepage 'https://github.com/thoran/git-boot'
-  version '0.16.7'
+  version '0.16.8'
   license 'MIT'
 
-  url 'https://github.com/thoran/git-boot.git'
+  url 'https://github.com/thoran/git-boot.git', tag: 'v0.16.8', revision: 'b31fe25a57c927f8d4a9d57c50adc4342e28c83f'
 
   depends_on 'ruby'
 
@@ -165,9 +165,13 @@ class GitBoot < Formula
     sha256 'ed54fe8d0fd709314623b7f856cd2bca55fbe43c9d0100d4747949afea862d01'
   end
 
+  # From a fork until https://github.com/kigster/sym/pull/34 is released, sym 3.0.2
+  # raising a TypeError upon loading in Ruby 4.1; and from git rather than a
+  # tarball, its gemspec listing its files with git ls-files.
+
   resource 'sym' do
-    url 'https://rubygems.org/downloads/sym-3.0.2.gem'
-    sha256 '1c4bfbab59297f75dcb85df1b9d389b41e73bf69903831718da0504313ff5231'
+    url 'https://github.com/thoran/kigster---sym.git', revision: '4614978c7c46a28fb57cc2103bc9c84c483c66e9'
+    version '3.0.2'
   end
 
   resource 'tzinfo' do
@@ -184,6 +188,10 @@ class GitBoot < Formula
     ENV['GEM_HOME'] = (libexec/'vendor').to_s
     ENV['GEM_PATH'] = (libexec/'vendor').to_s
 
+    sym_gem = buildpath/'sym.gem'
+    resource('sym').stage{system 'gem', 'build', 'sym.gemspec', '--output', sym_gem}
+    gems = resources.map{|r| r.name == 'sym' ? sym_gem : r.cached_download}
+
     # Installed with --local and --ignore-dependencies, the resources being the
     # whole of what is needed.  gem install resolves a file's dependencies from
     # what is already installed and from the remote, not from the other files
@@ -191,7 +199,7 @@ class GitBoot < Formula
     # than a gem needing it would be fetched, at whichever version is newest.
 
     system 'gem', 'install', '--local', '--ignore-dependencies', '--no-document',
-      '--install-dir', libexec/'vendor', *resources.map{|r| r.cached_download.to_s}
+      '--install-dir', libexec/'vendor', *gems.map(&:to_s)
 
     libexec.install 'bin', 'lib', 'templates'
 
@@ -199,7 +207,7 @@ class GitBoot < Formula
     # previously installed into the shared prefix to satisfy, where they
     # collided with every other formula's copy of Version.rb and Ordinal.
     # PATH names the ruby the gems were built against: bigdecimal, io-console,
-    # json and prism each carry a compiled extension, which is built for one
+    # json, and prism each carry a compiled extension, which is built for one
     # ruby and will not load in another.
 
     (bin/'git-boot').write_env_script(
